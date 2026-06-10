@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>TREED 트리드 — 2.0 리브랜딩 프로젝트</title>
+<meta property="og:title" content="TREED 트리드 — 2.0 리브랜딩 프로젝트"/>
+<meta property="og:description" content="Treed — 리브랜딩 · 리뉴얼 론칭 트래커"/>
+<meta property="og:type" content="website"/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface-gray: #F7F7F5;
+    --border: #E0E0DE;
+    --border-dark: #C9C9C7;
+    --text: #0F0F0F;
+    --muted: #838382;
+    --muted-light: #B1B1B0;
+    --coral: #46604E;
+    --coral-light: #A9BFAF;
+    --coral-pale: #EDEFE3;
+    --navy: #1E1E1C;
+    --navy-mid: #353532;
+    --navy-light: #D8DACB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Helvetica Neue', 'Apple SD Gothic Neo', sans-serif;
+    font-feature-settings: 'ss10' on;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .header {
+    padding: 56px 72px 40px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .header-left .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .logo-wrap { display: inline-block; margin-bottom: 20px; }
+  .logo-text {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--text);
+    line-height: 1;
+  }
+  .logo-text .kr {
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  .header-meta { display: flex; gap: 40px; flex-wrap: wrap; }
+  .meta-item .k {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .meta-item .v { font-size: 13px; color: var(--text); }
+  .header-right { text-align: right; font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
+
+  .tab-nav {
+    display: flex;
+    padding: 0 72px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tab-btn {
+    padding: 18px 0;
+    margin-right: 40px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+    font-family: inherit;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active-brand { color: var(--text); border-bottom-color: var(--text); }
+  .tab-btn.active-launch { color: var(--coral); border-bottom-color: var(--coral); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .content { padding: 0 72px 80px; }
+
+  .section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    flex-shrink: 0;
+    width: 120px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+
+  .card { background: var(--surface-gray); border-radius: 4px; padding: 24px; }
+  .card-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .card-value { font-size: 13px; color: var(--text); line-height: 1.7; }
+
+  .slogan-block { padding: 40px; background: var(--surface-gray); border-radius: 4px; }
+  .slogan-ko {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .slogan-en { font-size: 14px; color: var(--muted); letter-spacing: 0.05em; font-style: italic; }
+  .slogan-sub {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-dark);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    border: 1px solid var(--border-dark);
+    color: var(--muted);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .color-chip { border-radius: 4px; overflow: hidden; }
+  .color-swatch { height: 80px; border: 1px solid rgba(0,0,0,0.06); }
+  .color-info { padding: 10px 12px; background: var(--surface-gray); }
+  .color-name { font-size: 11px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .color-hex { font-size: 11px; color: var(--muted); font-family: 'SF Mono', 'Consolas', monospace; }
+
+  .frame-row { display: flex; align-items: center; }
+  .frame-step {
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+  .frame-arrow-box {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    color: var(--muted-light);
+    font-size: 16px;
+  }
+
+  .logo-version-wrap {
+    background: var(--surface-gray);
+    border-radius: 4px;
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 200px;
+  }
+  .logo-version-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    align-self: flex-start;
+  }
+  .logo-placeholder {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--text);
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-dark);
+    background: var(--surface-gray);
+  }
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .status-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .status-done { background: var(--navy); color: #fff; }
+  .status-progress { background: var(--coral-pale); color: var(--coral); border: 1px solid var(--coral-light); }
+  .status-todo { background: #F1F1EF; color: var(--navy-mid); border: 1px solid var(--border-dark); }
+
+  .file-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .file-row:last-child { border-bottom: none; }
+  .file-icon { font-size: 11px; font-weight: 700; width: 36px; text-align: center; flex-shrink: 0; color: var(--muted); letter-spacing: 0.05em; }
+  .file-info { flex: 1; min-width: 0; }
+  .dl-btn { margin-left:auto; flex-shrink:0; font-size:10px; font-weight:600; letter-spacing:0.05em; padding:5px 12px; border:1px solid var(--border-dark); color:var(--muted); border-radius:2px; text-decoration:none; white-space:nowrap; cursor:pointer; background:var(--bg); }
+  .dl-btn:hover { border-color:var(--coral); color:var(--coral); }
+  .file-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .file-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .pos-row {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pos-row:last-child { border-bottom: none; }
+  .pos-key { font-size: 11px; font-weight: 600; color: var(--text); width: 140px; flex-shrink: 0; padding-top: 1px; }
+  .pos-val { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  .footer {
+    padding: 24px 72px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Calendar */
+  .cal-wrap { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .cal-title { font-size:12px; font-weight:600; color:var(--text); margin-bottom:8px; }
+  .cal-outer { border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+  .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); }
+  .cal-dh { padding:6px 4px; font-size:10px; text-transform:uppercase; color:var(--muted); text-align:center; background:var(--surface-gray); border-right:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .cal-dh:nth-child(7) { border-right:none; }
+  .cal-dh.sat { color:var(--coral); }
+  .cal-row { display:grid; grid-template-columns:repeat(7,1fr); position:relative; border-bottom:1px solid var(--border); }
+  .cal-row.last-row { border-bottom:none; }
+  .cal-c { min-height:120px; padding:5px 7px; border-right:1px solid var(--border); }
+  .cal-c:nth-child(7) { border-right:none; }
+  .cal-n { font-size:11px; display:flex; justify-content:flex-end; margin-bottom:3px; }
+  .cal-n span { color:var(--text); }
+  .cal-c.dim .cal-n span { color:var(--muted-light); }
+  .cal-c.today .cal-n span { background:var(--coral); color:#fff; border-radius:50%; width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; }
+  .cal-ev-layer { position:absolute; top:24px; left:0; right:0; pointer-events:none; }
+  .cal-bar { position:absolute; height:17px; border-radius:2px; display:flex; align-items:center; padding:0 6px; font-size:9.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cal-bar-launch { background:var(--navy); color:#fff; }
+  .cal-bar-g { background:#EFEFEE; color:#9A9A98; }
+  .cal-bar-l1 { background:#fff3ef; color:#FF5E3B; }
+  .cal-bar-l2 { background:#eff6ff; color:#2563EB; }
+  .cal-bar-l3 { background:#f5f3ff; color:#7C3AED; }
+  .cal-bar-l4 { background:#ecfdf5; color:#059669; }
+  .cal-bar-l5 { background:#fffbeb; color:#D97706; }
+  .cal-bar-l6 { background:#fef2f2; color:#DC2626; }
+
+  .lb { display:inline-block; font-size:9px; font-weight:700; padding:2px 7px; border-radius:2px; margin-right:7px; letter-spacing:0.04em; }
+  .lb.l1 { background:#fff3ef; color:#FF5E3B; }
+  .lb.l2 { background:#eff6ff; color:#2563EB; }
+  .lb.l3 { background:#f5f3ff; color:#7C3AED; }
+  .lb.l4 { background:#ecfdf5; color:#059669; }
+  .lb.l5 { background:#fffbeb; color:#D97706; }
+  .lb.l6 { background:#fef2f2; color:#DC2626; }
+
+  /* Pillar / Concept frame */
+  .pillar-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .pillar-card {
+    background:var(--surface-gray);
+    border-radius:4px;
+    padding:20px;
+    text-align:center;
+  }
+  .pillar-num {
+    font-size:10px;
+    letter-spacing:0.15em;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .pillar-title {
+    font-size:15px;
+    font-weight:700;
+    color:var(--text);
+    margin-bottom:6px;
+    letter-spacing:0.04em;
+  }
+  .pillar-desc {
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="eyebrow">BRAND RENEWAL PROJECT · 2.0</div>
+    <div class="logo-wrap">
+      <span class="logo-text">TREED<span class="kr">트리드</span></span>
+    </div>
+    <div class="header-meta">
+      <div class="meta-item"><div class="k">운영사</div><div class="v">트리사이드 (Treeside Inc.)</div></div>
+      <div class="meta-item"><div class="k">카테고리</div><div class="v">퍼스널케어 · Korean Scent</div></div>
+      <div class="meta-item"><div class="k">조향</div><div class="v">수묵화 식물 기반 · 1급 수석 조향사</div></div>
+      <div class="meta-item"><div class="k">가이드라인</div><div class="v">v1.0 (2024.07) → 2.0 개정 예정</div></div>
+      <div class="meta-item"><div class="k">리뉴얼 론칭</div><div class="v">2026 — 일정 협의 중</div></div>
+      <div class="meta-item"><div class="k">핵심 이슈</div><div class="v">BX 2.0 · 전용 용기 금형</div></div>
+    </div>
+  </div>
+  <div class="header-right">Prepared for Treeside</div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active-brand" onclick="switchTab('brand')" id="tab-brand">기존 브랜드 (Before)</button>
+  <button class="tab-btn" onclick="switchTab('launch')" id="tab-launch">리브랜딩 2.0 (After)</button>
+</div>
+
+<!-- ==================== BEFORE · 기존 브랜드 ==================== -->
+<div class="tab-panel active" id="panel-brand">
+<div class="content">
+
+  <!-- 브랜드 포지션 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Brand Position</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="slogan-block">
+          <div class="slogan-ko">한국의 향을 담백하게,<br>트리드</div>
+          <div class="slogan-en">Treed — '수목이 울창한'</div>
+          <div class="slogan-sub">
+            <span class="tag">퍼스널케어</span>
+            <span class="tag">Korean Scent</span>
+            <span class="tag">사계절</span>
+            <span class="tag">비건 인증</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="gap:12px; align-content:start;">
+        <div class="card">
+          <div class="card-label">카테고리</div>
+          <div class="card-value" style="font-size:12px;">퍼스널케어<br>한국의 향(香)을 사계절로 표현</div>
+        </div>
+        <div class="card">
+          <div class="card-label">채널</div>
+          <div class="card-value" style="font-size:12px;">B2B 어메니티<br>+ 팝업 리테일<br>+ 답례품 (B2B·B2C)</div>
+        </div>
+        <div class="card">
+          <div class="card-label">핵심 메시지</div>
+          <div class="card-value" style="font-size:12px;">전통 수묵화 속 식물의 향<br>1급 수석 조향사 직접 개발</div>
+        </div>
+        <div class="card" style="background:var(--navy);">
+          <div class="card-label" style="color:rgba(255,255,255,0.6);">핵심 성과</div>
+          <div class="card-value" style="color:#fff; font-size:12px;">29CM 뷰티 최초 단독 팝업<br>용산 아이파크몰 팝업 매출 1위<br>스테이폴리오 어메니티 약 100곳</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 브랜드 컨셉 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Brand Concept</span>
+      <span style="font-size:10px; color:var(--muted); letter-spacing:0.05em;">브랜드 철학 · 모든 제품 라인에 공통 적용</span>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <div class="pillar-num">PILLAR 01</div>
+        <div class="pillar-title">한국의 향 (香)</div>
+        <div class="pillar-desc">한국 전통 수묵화에 등장하는 식물을 기반으로 1급 수석 조향사가 직접 개발하는 트리드만의 조향</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">PILLAR 02</div>
+        <div class="pillar-title">사계절의 감성</div>
+        <div class="pillar-desc">매화·난초·국화·대나무·소나무 — 사군자와 소나무, 다섯 가지 향으로 사계절 내내 취향에 맞게</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">PILLAR 03</div>
+        <div class="pillar-title">담백한 은은함</div>
+        <div class="pillar-desc">흔하지 않고, 어디에 두어도 조화로우며, 합리적인 가격으로 부담 없이 — 자극 없이 여운이 남는 향</div>
+      </div>
+    </div>
+    <div class="frame-row" style="margin-top:24px;">
+      <div class="frame-step" style="background:var(--surface-gray); border-radius:4px; flex:1; color:var(--text);">PLUM<br><span style="font-weight:400;font-size:10px;color:var(--muted);">매화</span></div>
+      <div class="frame-arrow-box">→</div>
+      <div class="frame-step" style="background:var(--coral-pale); border-radius:4px; flex:1; color:var(--coral); border:1px solid var(--coral-light);">ORCHID<br><span style="font-weight:400;font-size:10px;color:var(--coral);">난초 — 대표 향</span></div>
+      <div class="frame-arrow-box">→</div>
+      <div class="frame-step" style="background:var(--surface-gray); border-radius:4px; flex:1; color:var(--text);">MUMS<br><span style="font-weight:400;font-size:10px;color:var(--muted);">국화</span></div>
+      <div class="frame-arrow-box">→</div>
+      <div class="frame-step" style="background:var(--surface-gray); border-radius:4px; flex:1; color:var(--text);">BAMBOO<br><span style="font-weight:400;font-size:10px;color:var(--muted);">대나무</span></div>
+      <div class="frame-arrow-box">→</div>
+      <div class="frame-step" style="background:var(--surface-gray); border-radius:4px; flex:1; color:var(--text);">PINE<br><span style="font-weight:400;font-size:10px;color:var(--muted);">소나무</span></div>
+    </div>
+    <div style="margin-top:14px; padding:14px 16px; background:var(--surface-gray); border-radius:4px; font-size:11px; color:var(--muted); line-height:1.8;">
+      <strong style="color:var(--text);">신뢰 인증</strong> &nbsp;·&nbsp; 한국비건인증원 비건 인증 &nbsp;·&nbsp; 한국피부과학연구원 인체적용시험 (저자극·보습 지속력·모발 수분 등) &nbsp;·&nbsp; CNF 글로벌 최고 수준 품질관리 등급 제조
+    </div>
+  </div>
+
+  <!-- 타겟 & 포지셔닝 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Strategy</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:16px;">Target</div>
+        <div class="pos-row">
+          <div class="pos-key">B2B — 공간</div>
+          <div class="pos-val">향조차 미학이 되는 프리미엄 공간<br>미슐랭 F&amp;B · 파인다이닝 · 오마카세 · 큐레이션 스테이</div>
+        </div>
+        <div class="pos-row">
+          <div class="pos-key">B2C — 기프트</div>
+          <div class="pos-val">특별한 날 정성 어린 선물 — 보자기 기프트 세트 · 답례품 서비스 (B2B부터 B2C까지)</div>
+        </div>
+        <div class="pos-row">
+          <div class="pos-key">공간의 보이스</div>
+          <div class="pos-val">"음식의 향과 맛을 방해하지 않는 은은한 잔향 — 깨끗함 속에서도 여운이 남는 향"</div>
+        </div>
+        <div style="margin-top:16px; padding:16px; background:var(--surface-gray); border-radius:4px;">
+          <div style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">Brand Tone</div>
+          <div style="font-size:12px; color:var(--muted); line-height:2;">담백 &nbsp;·&nbsp; 은은 &nbsp;·&nbsp; 단아 &nbsp;·&nbsp; 조화 &nbsp;·&nbsp; 사계절</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:16px;">Positioning</div>
+        <div class="pos-row">
+          <div class="pos-key">핵심 논리</div>
+          <div class="pos-val">비슷한 브랜드가 쏟아지는 뷰티·퍼스널케어 시장에서 <strong style="color:var(--text);">한국적 소재의 조향</strong>이라는 고유 영역 — 흔하지 않으면서 어디에나 조화</div>
+        </div>
+        <div class="pos-row">
+          <div class="pos-key">신뢰 자산</div>
+          <div class="pos-val">셰프 안성재 (모수) 유튜브 2회 등장 · 금돼지식당 (미슐랭 6년 연속) · 삼원가든 · 스시결 · 쵸이닷 · 디핀 — 후각이 예민한 셰프들의 선택</div>
+        </div>
+        <div class="pos-row">
+          <div class="pos-key">유통 검증</div>
+          <div class="pos-val">스테이폴리오 제휴 숙소 약 100곳 어메니티 · 골프장 CC · 필라테스 스튜디오 — 프리미엄 공간 경험으로 인지 형성</div>
+        </div>
+        <div class="pos-row" style="border:none;">
+          <div class="pos-key">확장 방향</div>
+          <div class="pos-val">2026년 연꽃·포도 신규 향 → 배·감·쌀·유자·밤·쑥·녹차 등 한국적 소재 확장 → 디퓨저·룸스프레이·패브릭 퍼퓸 리빙 영역</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 차별화 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Differentiation</span>
+      <span style="font-size:10px; color:var(--muted); letter-spacing:0.05em;">시장의 문제 vs 트리드의 해결책</span>
+    </div>
+    <table>
+      <tr>
+        <th style="width:140px;">축</th>
+        <th>시장의 문제 (Problems)</th>
+        <th style="background:var(--coral-pale); color:var(--coral);">트리드의 해결책 (Solutions)</th>
+      </tr>
+      <tr>
+        <td style="font-weight:600;">가격 · 용량</td>
+        <td style="color:var(--muted); font-size:12px;">낮은 용량에 부담스러운 가격</td>
+        <td style="font-size:12px; font-weight:600; color:var(--coral);">감도 있는 브랜딩에 합리적인 가격</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;">향의 결</td>
+        <td style="color:var(--muted); font-size:12px;">인위적이고 자극적인 인공향</td>
+        <td style="font-size:12px; font-weight:600; color:var(--coral);">자연에 가까운 은은한 향</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;">조향의 개성</td>
+        <td style="color:var(--muted); font-size:12px;">특색 없이 흔한 조향</td>
+        <td style="font-size:12px; font-weight:600; color:var(--coral);">사계절 내내 취향에 맞게 — 수묵화 식물 조향</td>
+      </tr>
+    </table>
+    <div style="margin-top:16px; padding:14px 16px; background:var(--navy); border-radius:4px; font-size:12px; color:#fff; line-height:1.8;">
+      자극적인 향에 민감한 음식·요리 공간에도 부담 없이 쓰이는 <strong style="color:var(--coral-light);">담백하고 은은한 향</strong> — 미슐랭 다이닝부터 큐레이션 스테이까지, 공간이 먼저 선택한 브랜드.
+    </div>
+  </div>
+
+  <!-- 제품 라인업 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Product Lineup</span>
+      <span style="font-size:10px; color:var(--muted); letter-spacing:0.05em;">1.0 기준 — 5향 × 워시·로션·헤어 + 기프트</span>
+    </div>
+    <table>
+      <tr>
+        <th style="width:160px;">제품군</th>
+        <th>SKU</th>
+        <th style="width:180px;">용량</th>
+      </tr>
+      <tr>
+        <td style="font-weight:600;">바디워시</td>
+        <td style="font-size:12px;">난초 · 국화</td>
+        <td style="color:var(--muted); font-size:11px;">500ml / 1000ml (난초)</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;">바디로션</td>
+        <td style="font-size:12px;">난초</td>
+        <td style="color:var(--muted); font-size:11px;">500ml</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;">핸드워시</td>
+        <td style="font-size:12px;">매화 · 난초 · 대나무 · 소나무</td>
+        <td style="color:var(--muted); font-size:11px;">500ml</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;">헤어</td>
+        <td style="font-size:12px;">난초 샴푸 · 난초 트리트먼트</td>
+        <td style="color:var(--muted); font-size:11px;">500ml</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;">기프트 세트</td>
+        <td style="font-size:12px;">난초 기프트 세트 (겹보자기) · 사군자 기프트 세트 (투톤 보자기) · 답례품 서비스</td>
+        <td style="color:var(--muted); font-size:11px;">보자기 패키징</td>
+      </tr>
+    </table>
+    <div style="margin-top:16px; padding:14px 16px; background:var(--surface-gray); border-radius:4px; font-size:12px; color:var(--muted); line-height:1.8;">
+      <strong style="color:var(--text);">기프트 디테일</strong> &nbsp;·&nbsp; 새벽빛이 비치는 고급 겹보자기 + 가운데 매듭 — 매듭을 풀자마자 풍부한 난초 향. 슬리브 케이스에 비치는 네 가지 색상이 트리드만의 풍부한 잔향을 시각화.
+    </div>
+  </div>
+
+  <!-- 제휴 네트워크 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Partners</span>
+      <span style="font-size:10px; color:var(--muted); letter-spacing:0.05em;">트리드와 함께하는 공간</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-label" style="color:var(--coral);">F&amp;B</div>
+        <div class="card-value" style="font-size:12px; line-height:1.9;">
+          금돼지식당 (미슐랭 6년 연속)<br>삼원가든 · 스시결 · 하시라<br>쵸이닷 (최현석) · 디핀 (윤남노)<br>이목스모크다이닝 · 계향각 외
+        </div>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-dark); font-size:10px; color:var(--muted); font-style:italic;">셰프 안성재 (모수) 유튜브 2회 등장</div>
+      </div>
+      <div class="card">
+        <div class="card-label" style="color:var(--coral);">Stay</div>
+        <div class="card-value" style="font-size:12px; line-height:1.9;">
+          스테이폴리오 제휴 숙소<br><strong style="font-size:18px;">약 100곳</strong> 어메니티<br>효우당 · 함한옥스테이 · 한옥 시루 외
+        </div>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-dark); font-size:10px; color:var(--muted); font-style:italic;">가장 정제된 시선의 숙소 큐레이션 플랫폼</div>
+      </div>
+      <div class="card">
+        <div class="card-label" style="color:var(--coral);">Golf &amp; Gym</div>
+        <div class="card-value" style="font-size:12px; line-height:1.9;">
+          샴발라CC · 힐데스하임CC · 자유로CC<br>미니멀 필라테스 · 엑스핏 스튜디오<br>굿라인 · 크리드 · 메인 필라테스 외
+        </div>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-dark); font-size:10px; color:var(--muted); font-style:italic;">프리미엄 라이프스타일 공간으로 확장</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== AFTER · 리브랜딩 2.0 ==================== -->
+<div class="tab-panel" id="panel-launch">
+<div class="content">
+
+  <!-- 리뉴얼 개요 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Renewal 2.0</span>
+      <span style="font-size:10px; color:var(--muted); letter-spacing:0.05em;">무엇이 달라지는가 — BX 2.0 핵심 변화</span>
+    </div>
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="card">
+        <div class="card-label" style="color:var(--coral);">01 · 전용 용기 금형</div>
+        <div style="font-size:24px; font-weight:700; color:var(--text); line-height:1.2; margin-bottom:8px;">75 × 105mm</div>
+        <div style="font-size:11px; color:var(--muted); margin-bottom:14px;">전용 금형 보틀 (펌프 35mm)</div>
+        <div style="font-size:11px; color:var(--text); line-height:1.8;">
+          • PETG 투명 용기 · 녹색 염색<br>
+          • 로고 및 심볼 인쇄<br>
+          • <strong>제형 전체 통일</strong> — 모든 라인 동일 보틀
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label" style="color:var(--coral);">02 · BX 2.0 패키지</div>
+        <div style="font-size:24px; font-weight:700; color:var(--text); line-height:1.2; margin-bottom:8px;">패키지 시스템</div>
+        <div style="font-size:11px; color:var(--muted); margin-bottom:14px;">BX 2.0 패키지 디자인 진행 중</div>
+        <div style="font-size:11px; color:var(--text); line-height:1.8;">
+          • 핸드크림 단상자 (38×35×140mm)<br>
+          • 패키지 발주 사양·사이즈 가이드 정비<br>
+          • 가이드라인 2.0 개정 연계
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label" style="color:var(--coral);">03 · 라인업 확장</div>
+        <div style="font-size:24px; font-weight:700; color:var(--text); line-height:1.2; margin-bottom:8px;">연꽃 · 포도</div>
+        <div style="font-size:11px; color:var(--muted); margin-bottom:14px;">2026 신규 향 + 신규 제형</div>
+        <div style="font-size:11px; color:var(--text); line-height:1.8;">
+          • PDRN 핸드크림 (포도 · 연꽃)<br>
+          • 트리드 X 해치말차 콜라보 기프트<br>
+          • 디퓨저·룸스프레이 등 리빙 확장 예정
+        </div>
+      </div>
+    </div>
+    <div style="padding:14px 16px; background:var(--surface-gray); border-radius:4px; font-size:12px; color:var(--muted); line-height:1.8;">
+      <strong style="color:var(--text);">리뉴얼 방향</strong> — 공간(B2B)에서 쌓은 신뢰를 일상 루틴 구매로 연결하는 브랜드 경험 개편. 슬로건·조향 철학은 유지, <strong style="color:var(--text);">용기·패키지·비주얼 시스템을 2.0으로 전면 교체</strong>. <span style="color:var(--muted-light);">(세부 전략 문구 — 협의 후 확정)</span>
+    </div>
+  </div>
+
+  <!-- 레퍼런스 -->
+  <div class="section" style="padding:32px 0;">
+    <div class="section-header" style="margin-bottom:16px;">
+      <span class="section-label">References</span>
+      <span style="font-size:10px; color:var(--muted); letter-spacing:0.05em;">소스 문서 — 로컬 작업 파일</span>
+    </div>
+    <div class="grid-3" style="gap:12px;">
+      <div style="display:flex; align-items:center; gap:14px; padding:18px 20px; background:var(--surface-gray); border-radius:4px; border:1px solid var(--border); height:100%;">
+        <div style="width:32px; height:32px; background:#FF7C00; border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; font-size:11px; font-weight:700; letter-spacing:0.05em;">AI</div>
+        <div style="min-width:0;">
+          <div style="font-size:13px; font-weight:600; color:var(--text); margin-bottom:2px;">트리드 리브랜딩.ai</div>
+          <div style="font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">트리드 제품 금형 디자인 폴더 — 마스터 작업 파일</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; padding:18px 20px; background:var(--surface-gray); border-radius:4px; border:1px solid var(--border); height:100%;">
+        <div style="width:32px; height:32px; background:#FF7C00; border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; font-size:11px; font-weight:700; letter-spacing:0.05em;">AI</div>
+        <div style="min-width:0;">
+          <div style="font-size:13px; font-weight:600; color:var(--text); margin-bottom:2px;">트리드_BX 2.0 패키지 디자인</div>
+          <div style="font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">260511 — 패키지 시스템 작업 파일</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; padding:18px 20px; background:var(--surface-gray); border-radius:4px; border:1px solid var(--border); height:100%;">
+        <div style="width:32px; height:32px; background:#D93025; border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; font-size:11px; font-weight:700; letter-spacing:0.05em;">PDF</div>
+        <div style="min-width:0;">
+          <div style="font-size:13px; font-weight:600; color:var(--text); margin-bottom:2px;">Treed 브랜드 가이드 · 소개서</div>
+          <div style="font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">가이드 v1.0 (2024.07) · 브랜드소개서 251028</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 포지셔닝 맵 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label" style="white-space:nowrap;">POSITIONING MAP</span><span style="font-size:10px; color:var(--muted); font-weight:400; letter-spacing:0; margin-left:10px; text-transform:none;">1.0 → 2.0 이동 방향 (드래그로 위치 조정 가능)</span>
+    </div>
+    <div style="display:grid; grid-template-columns:520px 1fr; gap:32px; align-items:start;">
+
+      <div style="position:relative;">
+        <button onclick="resetPositions()" style="position:absolute; top:0; right:0; z-index:10; font-size:10px; padding:4px 10px; border:1px solid var(--border-dark); background:var(--bg); color:var(--muted); border-radius:2px; cursor:pointer; letter-spacing:0.05em; font-family:inherit;" onmouseover="this.style.borderColor='var(--coral)';this.style.color='var(--coral)'" onmouseout="this.style.borderColor='var(--border-dark)';this.style.color='var(--muted)'">초기화</button>
+        <svg id="pos-map-svg" viewBox="0 0 680 540" style="width:100%; display:block; font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;">
+        <defs>
+          <style>
+            .dash-arrow { stroke-dasharray:6 4; animation:flowDash 1s linear infinite; }
+            @keyframes flowDash { to { stroke-dashoffset:-10; } }
+          </style>
+          <linearGradient id="arrowGrad" x1="211" y1="160" x2="419" y2="150" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A0A09E"/>
+            <stop offset="100%" stop-color="#46604E"/>
+          </linearGradient>
+          <marker id="arrtip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1.5 L6.5,4 L0,6.5" fill="none" stroke="#46604E" stroke-width="1.3"/>
+          </marker>
+        </defs>
+        <rect x="120" y="80" width="200" height="190" fill="#F7F7F5" rx="2"/>
+        <rect x="320" y="80" width="200" height="190" fill="#EDEFE3" rx="2" opacity="0.55"/>
+        <rect x="120" y="270" width="200" height="190" fill="#F7F7F5" rx="2"/>
+        <rect x="320" y="270" width="200" height="190" fill="#F7F7F5" rx="2"/>
+        <line x1="108" y1="270" x2="528" y2="270" stroke="#C9C9C7" stroke-width="1"/>
+        <line x1="320" y1="68" x2="320" y2="472" stroke="#C9C9C7" stroke-width="1"/>
+        <polygon points="108,265 96,270 108,275" fill="#C9C9C7"/>
+        <polygon points="528,265 540,270 528,275" fill="#C9C9C7"/>
+        <polygon points="315,70 320,58 325,70" fill="#C9C9C7"/>
+        <polygon points="315,470 320,482 325,470" fill="#C9C9C7"/>
+        <text x="93" y="274" font-size="11" fill="#838382" text-anchor="end">공간 · 기프트 경험</text>
+        <text x="544" y="274" font-size="11" fill="#838382" text-anchor="start">일상 루틴</text>
+        <text x="320" y="52" font-size="11" fill="#838382" text-anchor="middle">프리미엄 · 니치</text>
+        <text x="320" y="498" font-size="11" fill="#838382" text-anchor="middle">대중적 · 매스</text>
+        <text x="220" y="104" font-size="9" fill="#CACAC8" text-anchor="middle">공간 어메니티 · 기프트</text>
+        <text x="420" y="104" font-size="9" fill="#A9BFAF" text-anchor="middle">데일리 프리미엄 (2.0 목표)</text>
+        <text x="220" y="452" font-size="9" fill="#CACAC8" text-anchor="middle">매스 기프트</text>
+        <text x="420" y="452" font-size="9" fill="#CACAC8" text-anchor="middle">매스 바디케어</text>
+        <line class="dash-arrow" x1="211" y1="160" x2="419" y2="150" stroke="url(#arrowGrad)" stroke-width="1.8" marker-end="url(#arrtip)"/>
+        <circle cx="250" cy="220" r="8" fill="#A0A09E"/>
+        <text x="250" y="206" font-size="10" fill="#8A8A88" text-anchor="middle" font-weight="600">수입 니치 향 브랜드</text>
+        <circle cx="430" cy="390" r="8" fill="#C2C2C0"/>
+        <text x="430" y="375" font-size="10" fill="#8A8A88" text-anchor="middle" font-weight="600">매스 바디케어</text>
+        <circle cx="300" cy="340" r="8" fill="#A0A09E"/>
+        <text x="300" y="325" font-size="10" fill="#8A8A88" text-anchor="middle" font-weight="600">K-뷰티 향 브랜드</text>
+        <circle id="start-dot" cx="200" cy="160" r="9" fill="#838382" style="cursor:grab;"/>
+        <text id="start-label" x="200" y="182" font-size="10.5" fill="#838382" text-anchor="middle" font-weight="600" style="pointer-events:none; user-select:none;">TREED 1.0</text>
+        <circle id="goal-dot" cx="430" cy="150" r="9" fill="#46604E" style="cursor:grab;"/>
+        <text id="goal-label" x="430" y="136" font-size="10.5" fill="#46604E" text-anchor="middle" font-weight="600" style="pointer-events:none; user-select:none;">TREED 2.0</text>
+      </svg>
+      </div>
+
+      <div style="padding-top:8px;">
+        <div style="margin-bottom:16px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+            <div style="width:10px; height:10px; border-radius:50%; background:#838382; flex-shrink:0;"></div>
+            <span style="font-size:11px; font-weight:700; color:#838382; letter-spacing:0.03em;">TREED 1.0 · 현재 포지션</span>
+          </div>
+          <p style="font-size:11px; color:var(--muted); margin-left:18px; line-height:1.7;">프리미엄 공간 어메니티·기프트 강세 — 미슐랭 F&amp;B·스테이폴리오 100곳에서 인지 형성. 일상 구매 접점은 팝업 중심으로 제한적.</p>
+        </div>
+        <div style="margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid var(--border);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+            <div style="width:10px; height:10px; border-radius:50%; background:#46604E; flex-shrink:0;"></div>
+            <span style="font-size:11px; font-weight:700; color:#46604E; letter-spacing:0.03em;">TREED 2.0 — 목표 포지션 (Draft)</span>
+          </div>
+          <p style="font-size:11px; color:var(--muted); margin-left:18px; line-height:1.7;">전용 금형 용기 + BX 2.0 — 공간에서 쌓은 신뢰를 <strong style="color:var(--text);">일상 루틴 구매</strong>로 전환. 프리미엄 톤 유지 · 접점 확대. <span style="color:var(--muted-light);">목표 포지션 문구는 협의 후 확정.</span></p>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+            <div style="width:10px; height:10px; border-radius:50%; background:#A0A09E; flex-shrink:0;"></div>
+            <span style="font-size:11px; font-weight:700; color:#8A8A88; letter-spacing:0.03em;">수입 니치 향 브랜드</span>
+          </div>
+          <p style="font-size:11px; color:var(--muted); margin-left:18px; line-height:1.7;">프리미엄 공간 경험은 공유하나 높은 가격대 — 트리드는 합리적 가격 + 한국적 조향으로 구분.</p>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+            <div style="width:10px; height:10px; border-radius:50%; background:#A0A09E; flex-shrink:0;"></div>
+            <span style="font-size:11px; font-weight:700; color:#8A8A88; letter-spacing:0.03em;">K-뷰티 향 브랜드</span>
+          </div>
+          <p style="font-size:11px; color:var(--muted); margin-left:18px; line-height:1.7;">유사 카테고리 다수 — 특색 없이 흔한 조향. 수묵화 식물 기반 조향·사계절 체계가 차별점.</p>
+        </div>
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+            <div style="width:10px; height:10px; border-radius:50%; background:#C2C2C0; flex-shrink:0;"></div>
+            <span style="font-size:11px; font-weight:700; color:#8A8A88; letter-spacing:0.03em;">매스 바디케어</span>
+          </div>
+          <p style="font-size:11px; color:var(--muted); margin-left:18px; line-height:1.7;">인위적·자극적 인공향과 가격 경쟁 — 트리드의 직접 경쟁 영역이 아닌 회피 구간.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 리뉴얼 체크리스트 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label" style="white-space:nowrap;">Renewal Checklist</span>
+      <span style="font-size:10px; color:var(--muted); letter-spacing:0.05em;">마감 일자는 협의 후 업데이트</span>
+    </div>
+    <table>
+      <tr>
+        <th style="width:180px;">구분</th>
+        <th style="width:200px;">항목</th>
+        <th>내용</th>
+        <th style="width:110px;">마감</th>
+        <th style="width:72px;">현황</th>
+      </tr>
+
+      <tr style="background:var(--surface-gray);">
+        <td colspan="5" style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); padding:10px 16px;"><span class="lb l1" style="margin-right:8px;">L1</span>BX 2.0 디자인</td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">BX 2.0 디자인</td>
+        <td style="font-weight:600;">BX 2.0 패키지 디자인</td>
+        <td style="font-size:12px;">전 라인 패키지 시스템 리뉴얼 (작업 파일 260511)</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-progress">진행중</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">BX 2.0 디자인</td>
+        <td style="font-weight:600;">로고 · 심볼 인쇄 사양</td>
+        <td style="font-size:12px;">투명 용기 위 로고·심볼 인쇄 방식 확정</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-progress">진행중</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">BX 2.0 디자인</td>
+        <td style="font-weight:600;">브랜드 가이드 2.0 개정</td>
+        <td style="font-size:12px;">v1.0 (2024.07) → 컬러·로고·패키지 규정 개정</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-todo">미완료</span></td>
+      </tr>
+
+      <tr style="background:var(--surface-gray);">
+        <td colspan="5" style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); padding:10px 16px;"><span class="lb l2" style="margin-right:8px;">L2</span>전용 용기 · 금형</td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">용기 · 금형</td>
+        <td style="font-weight:600;">금형 디자인 (75×105mm)</td>
+        <td style="font-size:12px;">전용 보틀 금형 디자인 · 목업 검토 완료</td>
+        <td style="font-size:11px; color:var(--muted);">완료</td>
+        <td><span class="status-pill status-done">완료</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">용기 · 금형</td>
+        <td style="font-weight:600;">용기 사양 확정</td>
+        <td style="font-size:12px;">PETG 투명 · 녹색 염색 · 펌프 35mm — 제형 전체 통일</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-progress">진행중</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">용기 · 금형</td>
+        <td style="font-weight:600;">금형 발주 · 샘플 사출</td>
+        <td style="font-size:12px;">금형 제작 발주 → T1 샘플 → 양산 승인</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-todo">미완료</span></td>
+      </tr>
+
+      <tr style="background:var(--surface-gray);">
+        <td colspan="5" style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); padding:10px 16px;"><span class="lb l3" style="margin-right:8px;">L3</span>제품 · 생산</td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">신규 향</td>
+        <td style="font-weight:600;">연꽃 · 포도 향 추가</td>
+        <td style="font-size:12px;">2026 신규 조향 2종 — PDRN 핸드크림 라인 연계</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-progress">진행중</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">신규 제형</td>
+        <td style="font-weight:600;">PDRN 핸드크림 (포도·연꽃)</td>
+        <td style="font-size:12px;">단상자 (38×35×140mm) · 바코드 발급 완료, 생산 준비</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-progress">진행중</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">기존 라인</td>
+        <td style="font-weight:600;">기존 5향 라인 2.0 전환</td>
+        <td style="font-size:12px;">매화·난초·국화·대나무·소나무 — 신규 용기 충전 전환 플랜 (재고 소진 일정 포함)</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-todo">미완료</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">콜라보</td>
+        <td style="font-weight:600;">트리드 X 해치말차</td>
+        <td style="font-size:12px;">콜라보 기프트세트 · 차선박스 — 발주 파일 정리됨</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-progress">진행중</span></td>
+      </tr>
+
+      <tr style="background:var(--surface-gray);">
+        <td colspan="5" style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); padding:10px 16px;"><span class="lb l4" style="margin-right:8px;">L4</span>채널 전환</td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">B2B</td>
+        <td style="font-weight:600;">제휴처 리뉴얼 안내</td>
+        <td style="font-size:12px;">스테이폴리오 100곳 · F&amp;B · 골프/짐 — 2.0 전환 공지 및 교체 일정</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-todo">미완료</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">리테일</td>
+        <td style="font-weight:600;">팝업 · 입점 플랜</td>
+        <td style="font-size:12px;">리뉴얼 론칭 연계 팝업 기획 (기존: 29CM · 용산 아이파크몰 · 더현대 대구)</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-todo">미완료</span></td>
+      </tr>
+
+      <tr style="background:var(--surface-gray);">
+        <td colspan="5" style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); padding:10px 16px;"><span class="lb l5" style="margin-right:8px;">L5</span>콘텐츠 · 론칭 캠페인</td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">콘텐츠</td>
+        <td style="font-weight:600;">리뉴얼 키비주얼 · 상세페이지</td>
+        <td style="font-size:12px;">2.0 용기 기반 제품 촬영 · PDP 콘텐츠 제작</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-todo">미완료</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted); font-size:11px;">캠페인</td>
+        <td style="font-weight:600;">리뉴얼 론칭 캠페인</td>
+        <td style="font-size:12px;">론칭 시점 확정 → 채널·메시지·예산 통합 플랜</td>
+        <td style="font-size:11px; color:var(--muted);">TBD</td>
+        <td><span class="status-pill status-todo">미완료</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 리뉴얼 일정 -->
+  <div class="section" style="padding:32px 0;">
+    <div class="section-header" style="margin-bottom:20px;">
+      <span class="section-label" style="white-space:nowrap;">Schedule</span>
+      <span style="font-size:10px; color:var(--muted); letter-spacing:0.05em;">Draft — 일정 미확정 · 협의 후 업데이트</span>
+    </div>
+
+    <div style="margin-bottom:28px;">
+      <div style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">Workstreams &amp; Lead Time (Draft)</div>
+      <table style="width:100%; border-collapse:collapse;">
+        <tr>
+          <th style="width:300px; text-align:left;">워크스트림</th>
+          <th style="width:80px; text-align:left;">리드타임</th>
+          <th style="text-align:left;">기간 (안)</th>
+        </tr>
+        <tr><td><span class="lb l1">L1</span>BX 2.0 디자인 · 가이드 2.0</td><td style="color:var(--muted); font-size:11px;">약 5주</td><td style="color:var(--muted); font-size:11px;">6/1 ~ 7/4</td></tr>
+        <tr><td><span class="lb l2">L2</span>전용 용기 — 발주·사출·입고</td><td style="color:var(--muted); font-size:11px;">약 10주</td><td style="color:var(--muted); font-size:11px;">6/8 ~ 8/15</td></tr>
+        <tr><td><span class="lb l3">L3</span>제품 생산 (신규 향·기존 라인 전환)</td><td style="color:var(--muted); font-size:11px;">약 9주</td><td style="color:var(--muted); font-size:11px;">7/6 ~ 9/5</td></tr>
+        <tr><td><span class="lb l4">L4</span>채널 전환 (B2B 안내·팝업)</td><td style="color:var(--muted); font-size:11px;">약 7주</td><td style="color:var(--muted); font-size:11px;">8/9 ~ 9/26</td></tr>
+        <tr><td><span class="lb l5">L5</span>콘텐츠 · 론칭 캠페인</td><td style="color:var(--muted); font-size:11px;">약 6주</td><td style="color:var(--muted); font-size:11px;">8/16 ~ 9/26</td></tr>
+        <tr><td style="border-bottom:none;"><span class="lb" style="background:var(--navy); color:#fff;">🚀</span>리뉴얼 론칭 (목표)</td><td style="color:var(--muted); font-size:11px; border-bottom:none;">1주</td><td style="color:var(--muted); font-size:11px; border-bottom:none; font-weight:600;">9월 4주 (안)</td></tr>
+      </table>
+    </div>
+
+    <!-- 범례 -->
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:16px; padding:12px 14px; background:var(--surface-gray); border-radius:4px;">
+      <span style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted);"><span style="display:inline-block; width:14px; height:10px; border-radius:2px; background:#fff3ef; border:1px solid #fed7c2;"></span>L1 BX 2.0 디자인</span>
+      <span style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted);"><span style="display:inline-block; width:14px; height:10px; border-radius:2px; background:#eff6ff; border:1px solid #bfdbfe;"></span>L2 용기·금형</span>
+      <span style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted);"><span style="display:inline-block; width:14px; height:10px; border-radius:2px; background:#f5f3ff; border:1px solid #ddd6fe;"></span>L3 제품 생산</span>
+      <span style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted);"><span style="display:inline-block; width:14px; height:10px; border-radius:2px; background:#ecfdf5; border:1px solid #bbf7d0;"></span>L4 채널 전환</span>
+      <span style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted);"><span style="display:inline-block; width:14px; height:10px; border-radius:2px; background:#fffbeb; border:1px solid #fde68a;"></span>L5 콘텐츠·캠페인</span>
+      <span style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted);"><span style="display:inline-block; width:14px; height:10px; border-radius:2px; background:var(--navy);"></span>🚀 리뉴얼 론칭</span>
+    </div>
+
+    <div class="cal-wrap">
+
+      <!-- 6월 -->
+      <div>
+        <div class="cal-title">2026년 6월 — BX 2.0 디자인 · 용기 사양 확정</div>
+        <div class="cal-outer">
+          <div class="cal-grid" style="border-bottom:1px solid var(--border);">
+            <div class="cal-dh">일</div><div class="cal-dh">월</div><div class="cal-dh">화</div><div class="cal-dh">수</div><div class="cal-dh">목</div><div class="cal-dh">금</div><div class="cal-dh sat">토</div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c dim"><div class="cal-n"><span>31</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>1</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>2</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>3</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>4</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>5</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>6</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l1" style="left:calc(1/7*100% + 1px); width:calc(6/7*100% - 3px); top:0px;">L1 BX 2.0 패키지 디자인</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>7</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>8</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>9</span></div></div>
+            <div class="cal-c today"><div class="cal-n"><span>10</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>11</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>12</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>13</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l1" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:0px;">L1 BX 2.0 — 로고·심볼 인쇄 사양</div>
+              <div class="cal-bar cal-bar-l2" style="left:calc(1/7*100% + 1px); width:calc(6/7*100% - 3px); top:21px;">L2 용기 사양 확정 (PETG·염색)</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>14</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>15</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>16</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>17</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>18</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>19</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>20</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l1" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:0px;">L1 BX 2.0 디자인</div>
+              <div class="cal-bar cal-bar-l2" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:21px;">L2 금형 발주</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>21</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>22</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>23</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>24</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>25</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>26</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>27</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l1" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:0px;">L1 BX 2.0 디자인</div>
+              <div class="cal-bar cal-bar-l2" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:21px;">L2 금형 제작</div>
+            </div>
+          </div>
+          <div class="cal-row last-row">
+            <div class="cal-c"><div class="cal-n"><span>28</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>29</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>30</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>1</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>2</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>3</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>4</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l1" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:0px;">L1 가이드 2.0 개정</div>
+              <div class="cal-bar cal-bar-l2" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:21px;">L2 금형 제작</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7월 -->
+      <div>
+        <div class="cal-title">2026년 7월 — 디자인 마감 · 샘플 사출 · 생산 준비</div>
+        <div class="cal-outer">
+          <div class="cal-grid" style="border-bottom:1px solid var(--border);">
+            <div class="cal-dh">일</div><div class="cal-dh">월</div><div class="cal-dh">화</div><div class="cal-dh">수</div><div class="cal-dh">목</div><div class="cal-dh">금</div><div class="cal-dh sat">토</div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c dim"><div class="cal-n"><span>28</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>29</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>30</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>1</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>2</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>3</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>4</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l1" style="left:calc(3/7*100% + 1px); width:calc(4/7*100% - 3px); top:0px;">L1 디자인 마감</div>
+              <div class="cal-bar cal-bar-l2" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:21px;">L2 금형 제작</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>5</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>6</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>7</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>8</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>9</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>10</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>11</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l2" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:21px;">L2 T1 샘플 사출·검수</div>
+              <div class="cal-bar cal-bar-l3" style="left:calc(1/7*100% + 1px); width:calc(6/7*100% - 3px); top:42px;">L3 신규 향 (연꽃·포도) 생산 준비</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>12</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>13</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>14</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>15</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>16</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>17</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>18</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l2" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:21px;">L2 양산 승인</div>
+              <div class="cal-bar cal-bar-l3" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:42px;">L3 PDRN 핸드크림 생산 준비</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>19</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>20</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>21</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>22</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>23</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>24</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>25</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l2" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:21px;">L2 용기 양산</div>
+              <div class="cal-bar cal-bar-l3" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:42px;">L3 제품 생산</div>
+            </div>
+          </div>
+          <div class="cal-row last-row">
+            <div class="cal-c"><div class="cal-n"><span>26</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>27</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>28</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>29</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>30</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>31</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>1</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l2" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:21px;">L2 용기 양산</div>
+              <div class="cal-bar cal-bar-l3" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:42px;">L3 제품 생산</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8월 -->
+      <div>
+        <div class="cal-title">2026년 8월 — 용기 입고 · 충전 생산 · 채널 전환 준비</div>
+        <div class="cal-outer">
+          <div class="cal-grid" style="border-bottom:1px solid var(--border);">
+            <div class="cal-dh">일</div><div class="cal-dh">월</div><div class="cal-dh">화</div><div class="cal-dh">수</div><div class="cal-dh">목</div><div class="cal-dh">금</div><div class="cal-dh sat">토</div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c dim"><div class="cal-n"><span>26</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>27</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>28</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>29</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>30</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>31</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>1</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l2" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:21px;">L2 용기 양산</div>
+              <div class="cal-bar cal-bar-l3" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:42px;">L3 제품 생산</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>2</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>3</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>4</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>5</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>6</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>7</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>8</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l2" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:21px;">L2 용기 입고</div>
+              <div class="cal-bar cal-bar-l3" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:42px;">L3 충전·패키징</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>9</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>10</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>11</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>12</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>13</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>14</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>15</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l2" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:21px;">L2 입고 마감</div>
+              <div class="cal-bar cal-bar-l3" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:42px;">L3 충전·패키징</div>
+              <div class="cal-bar cal-bar-l4" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:63px;">L4 B2B 제휴처 리뉴얼 안내</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>16</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>17</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>18</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>19</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>20</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>21</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>22</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l3" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:42px;">L3 제품 생산</div>
+              <div class="cal-bar cal-bar-l4" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:63px;">L4 팝업·입점 플랜</div>
+              <div class="cal-bar cal-bar-l5" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:84px;">L5 키비주얼 촬영</div>
+            </div>
+          </div>
+          <div class="cal-row last-row">
+            <div class="cal-c"><div class="cal-n"><span>23</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>24</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>25</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>26</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>27</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>28</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>29</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l3" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:42px;">L3 제품 생산</div>
+              <div class="cal-bar cal-bar-l4" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:63px;">L4 채널 전환</div>
+              <div class="cal-bar cal-bar-l5" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:84px;">L5 상세페이지 제작</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9월 -->
+      <div>
+        <div class="cal-title">2026년 9월 — 초도 입고 · 캠페인 · 리뉴얼 론칭 (목표)</div>
+        <div class="cal-outer">
+          <div class="cal-grid" style="border-bottom:1px solid var(--border);">
+            <div class="cal-dh">일</div><div class="cal-dh">월</div><div class="cal-dh">화</div><div class="cal-dh">수</div><div class="cal-dh">목</div><div class="cal-dh">금</div><div class="cal-dh sat">토</div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c dim"><div class="cal-n"><span>30</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>31</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>1</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>2</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>3</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>4</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>5</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l3" style="left:calc(2/7*100% + 1px); width:calc(5/7*100% - 3px); top:42px;">L3 초도 물량 입고</div>
+              <div class="cal-bar cal-bar-l4" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:63px;">L4 채널 전환</div>
+              <div class="cal-bar cal-bar-l5" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:84px;">L5 콘텐츠 제작</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>6</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>7</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>8</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>9</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>10</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>11</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>12</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l4" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:63px;">L4 B2B 어메니티 교체 시작</div>
+              <div class="cal-bar cal-bar-l5" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:84px;">L5 캠페인 티징</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>13</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>14</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>15</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>16</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>17</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>18</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>19</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l4" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:63px;">L4 채널 전환</div>
+              <div class="cal-bar cal-bar-l5" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:84px;">L5 캠페인 티징</div>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-c"><div class="cal-n"><span>20</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>21</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>22</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>23</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>24</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>25</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>26</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-launch" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:0px;">🚀 리뉴얼 론칭 (목표 — 일정 확정 필요)</div>
+              <div class="cal-bar cal-bar-l4" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:63px;">L4 채널 전환 마감</div>
+              <div class="cal-bar cal-bar-l5" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:84px;">L5 론칭 캠페인</div>
+            </div>
+          </div>
+          <div class="cal-row last-row">
+            <div class="cal-c"><div class="cal-n"><span>27</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>28</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>29</span></div></div>
+            <div class="cal-c"><div class="cal-n"><span>30</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>1</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>2</span></div></div>
+            <div class="cal-c dim"><div class="cal-n"><span>3</span></div></div>
+            <div class="cal-ev-layer">
+              <div class="cal-bar cal-bar-l5" style="left:calc(0/7*100% + 1px); width:calc(7/7*100% - 3px); top:84px;">L5 론칭 직후 운영</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 컬러 시스템 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Color System</span>
+      <span style="font-size:10px; color:var(--muted); letter-spacing:0.05em;">1.0 가이드 (2024.07) 기준 · 2.0 개정 시 업데이트</span>
+    </div>
+    <div style="margin-bottom:28px;">
+      <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">Primary Colors — v1.0</div>
+      <div class="grid-5" style="margin-bottom:16px;">
+        <div class="color-chip">
+          <div class="color-swatch" style="background:#F7F8F4;"></div>
+          <div class="color-info"><div class="color-name">Treed Light 01</div><div class="color-hex">#F7F8F4</div></div>
+        </div>
+        <div class="color-chip">
+          <div class="color-swatch" style="background:#EDEFE3;"></div>
+          <div class="color-info"><div class="color-name">Treed Light 02</div><div class="color-hex">#EDEFE3</div></div>
+        </div>
+        <div class="color-chip">
+          <div class="color-swatch" style="background:#E1E3D3;"></div>
+          <div class="color-info"><div class="color-name">Treed Light 03</div><div class="color-hex">#E1E3D3</div></div>
+        </div>
+        <div class="color-chip">
+          <div class="color-swatch" style="background:#353532;"></div>
+          <div class="color-info" style="background:#2A2A28;"><div class="color-name" style="color:#D6D6D6;">Treed Charcoal</div><div class="color-hex" style="color:#888;">#353532</div></div>
+        </div>
+        <div class="color-chip">
+          <div class="color-swatch" style="background:#1E1E1C;"></div>
+          <div class="color-info" style="background:#161614;"><div class="color-name" style="color:#D6D6D6;">Treed Black</div><div class="color-hex" style="color:#888;">#1E1E1C</div></div>
+        </div>
+      </div>
+      <div style="font-size:11px; color:var(--muted);">인쇄 별색 기준: PANTONE 5803C (40% / 15% / 60%) · 5803U (25% / 50% / 70%) — CMYK 68·61·65·58 / 71·65·67·76 / 73·67·66·81</div>
+    </div>
+    <div style="margin-bottom:28px;">
+      <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">2.0 신규 — Bottle Green (용기 염색)</div>
+      <div class="grid-5">
+        <div class="color-chip"><div class="color-swatch" style="background:#46604E;"></div><div class="color-info" style="background:#2E4035;"><div class="color-name" style="color:#A9BFAF;">Bottle Green ★</div><div class="color-hex" style="color:#A9BFAF;">#46604E (안)</div></div></div>
+        <div class="color-chip"><div class="color-swatch" style="background:#5F7866;"></div><div class="color-info"><div class="color-name">Tint 01</div><div class="color-hex">#5F7866</div></div></div>
+        <div class="color-chip"><div class="color-swatch" style="background:#83977F;"></div><div class="color-info"><div class="color-name">Tint 02</div><div class="color-hex">#83977F</div></div></div>
+        <div class="color-chip"><div class="color-swatch" style="background:#A9BFAF;"></div><div class="color-info"><div class="color-name">Tint 03</div><div class="color-hex">#A9BFAF</div></div></div>
+        <div class="color-chip"><div class="color-swatch" style="background:#EDEFE3;"></div><div class="color-info"><div class="color-name">Tint 04</div><div class="color-hex">#EDEFE3</div></div></div>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-top:12px;">전용 용기 PETG 녹색 염색 기준 컬러 — <strong style="color:var(--text);">실측 염색 칩 확정 후 본 색상값 교체 필요</strong>. 위 HEX는 목업 기준 추정치(안).</div>
+    </div>
+    <div>
+      <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">Color Hierarchy</div>
+      <div style="display:flex; gap:4px; align-items:stretch; height:56px; margin-bottom:8px; border-radius:4px; overflow:hidden; border:1px solid var(--border);">
+        <div style="flex:40; background:#F7F8F4; display:flex; align-items:center; justify-content:center;"><span style="font-size:10px;color:var(--muted);">Light 01 40%</span></div>
+        <div style="flex:30; background:#EDEFE3; display:flex; align-items:center; justify-content:center;"><span style="font-size:10px;color:var(--muted);">Light 02 30%</span></div>
+        <div style="flex:15; background:#46604E; display:flex; align-items:center; justify-content:center;"><span style="font-size:10px;color:#fff;">Green 15%</span></div>
+        <div style="flex:15; background:#1E1E1C; display:flex; align-items:center; justify-content:center;"><span style="font-size:10px;color:#888;">Black 15%</span></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);">라이트 베이스 70% / Bottle Green 액센트 15% / Black 타이포 15% — 2.0 가이드 개정 시 비율 확정</div>
+    </div>
+  </div>
+
+  <!-- 로고 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Logo</span>
+    </div>
+    <div class="grid-2">
+      <div class="logo-version-wrap">
+        <div class="logo-version-label">Basic ver.</div>
+        <div class="logo-placeholder">TREED</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:16px;">Akzidenz-Grotesk BQ 기반 워드마크 — 2.0 인쇄용 벡터 교체 예정</div>
+      </div>
+      <div class="logo-version-wrap">
+        <div class="logo-version-label">Lock UP ver.</div>
+        <div style="text-align:center;">
+          <div class="logo-placeholder">TREED</div>
+          <span style="font-size:9px; letter-spacing:0.25em; color:var(--muted); text-transform:uppercase; margin-top:10px; display:inline-block;">한국의 향을 담백하게</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:16px;">슬로건 서브텍스트 포함 — 기프트·패키지용</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;">
+      <div class="card">
+        <div class="card-label">사용 규정 (2.0 개정 반영 예정)</div>
+        <div class="card-value" style="font-size:12px; line-height:2;">
+          전용 용기 인쇄: 로고 + 심볼, 제형 전체 통일 &nbsp;|&nbsp; 밝은 배경 — Treed Black, 어두운·녹색 배경 — 화이트 버전 &nbsp;|&nbsp; 멀티컬러·그라데이션·임의 변형 금지
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 타이포그래피 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Typography</span>
+      <span style="font-size:10px; color:var(--muted); letter-spacing:0.05em;">1.0 가이드 기준 · 2.0 변경 여부 협의</span>
+    </div>
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <div class="card-label">EN — Akzidenz-Grotesk BQ Regular</div>
+        <div style="font-size:20px; letter-spacing:0.02em; color:var(--text); margin-bottom:10px;">The scent of Korea, plainly.</div>
+        <div style="font-size:11px; color:var(--muted); line-height:1.9;">영문 슬로건 · 워드마크 계열<br>라이센스 보유 (akzidenz.zip)</div>
+      </div>
+      <div class="card">
+        <div class="card-label">KR — Apple SD 산돌고딕 Neo Regular</div>
+        <div style="font-size:20px; color:var(--text); margin-bottom:10px;">한국의 향을 담백하게, 트리드</div>
+        <div style="font-size:11px; color:var(--muted); line-height:1.9;">국문 슬로건 · 본문<br>라이센스 보유 (Apple_산돌고딕_Neo.zip)</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">2.0 개정 검토 사항</div>
+      <div class="card-value" style="font-size:12px;">웹 환경(자사몰·콘텐츠)용 대체 서체 지정 여부 — Apple SD 산돌고딕 Neo는 웹폰트 배포 제한. 2.0 가이드 개정 시 확정.</div>
+    </div>
+  </div>
+
+  <!-- 에셋 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Assets</span>
+      <span style="font-size:10px; color:var(--muted); letter-spacing:0.05em;">로컬 작업 파일 — 배포 시 링크 연결</span>
+    </div>
+    <div class="file-row">
+      <div class="file-icon">AI</div>
+      <div class="file-info">
+        <div class="file-name">트리드 리브랜딩.ai</div>
+        <div class="file-desc">리브랜딩 마스터 작업 파일 — 트리드 제품 금형 디자인 폴더</div>
+      </div>
+      <a href="#" class="dl-btn">↓ 다운로드</a>
+    </div>
+    <div class="file-row">
+      <div class="file-icon">AI</div>
+      <div class="file-info">
+        <div class="file-name">트리드_BX 2.0 패키지 디자인_260511.ai</div>
+        <div class="file-desc">BX 2.0 패키지 시스템 — 최신 작업본</div>
+      </div>
+      <a href="#" class="dl-btn">↓ 다운로드</a>
+    </div>
+    <div class="file-row">
+      <div class="file-icon">PNG</div>
+      <div class="file-info">
+        <div class="file-name">treed Product 1–5.png</div>
+        <div class="file-desc">전용 용기 목업 렌더 5종 (PETG 녹색 염색 · 펌프 보틀)</div>
+      </div>
+      <a href="#" class="dl-btn">↓ 다운로드</a>
+    </div>
+    <div class="file-row">
+      <div class="file-icon">PDF</div>
+      <div class="file-info">
+        <div class="file-name">Treed_브랜드 가이드.pdf</div>
+        <div class="file-desc">v1.0 (2024.07) — BI · 슬로건 · 컬러 · 타입페이스</div>
+      </div>
+      <a href="#" class="dl-btn">↓ 다운로드</a>
+    </div>
+    <div class="file-row">
+      <div class="file-icon">PDF</div>
+      <div class="file-info">
+        <div class="file-name">Treed 브랜드소개서_251028.pdf</div>
+        <div class="file-desc">브랜드 소개 · 향 체계 · 라인업 · 제휴 네트워크</div>
+      </div>
+      <a href="#" class="dl-btn">↓ 다운로드</a>
+    </div>
+    <div class="file-row">
+      <div class="file-icon">PDF</div>
+      <div class="file-info">
+        <div class="file-name">트리드_패키지 발주 사양 사이즈 가이드_251209.pdf</div>
+        <div class="file-desc">패키지 발주 사양 — 2.0 패키지 발주 기준 문서</div>
+      </div>
+      <a href="#" class="dl-btn">↓ 다운로드</a>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="footer">
+  <span>TREED · 한국의 향을 담백하게 · BRAND RENEWAL 2.0</span>
+  <span>2026.06.10 &nbsp;·&nbsp; Source: Treed 브랜드 가이드 v1.0 + 브랜드소개서 251028 + BX 2.0 작업 파일 &nbsp;·&nbsp; v0.1</span>
+</div>
+
+<script>
+  function switchTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-brand', 'active-launch'));
+    document.getElementById('panel-' + name).classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active-' + name);
+  }
+</script>
+<script>
+(function () {
+  var svg       = document.getElementById('pos-map-svg');
+  var startCirc = document.getElementById('start-dot');
+  var goalCirc  = document.getElementById('goal-dot');
+  var startLabel= document.getElementById('start-label');
+  var goalLabel = document.getElementById('goal-label');
+  var arrow     = svg.querySelector('.dash-arrow');
+  var grad      = document.getElementById('arrowGrad');
+
+  var dragging = null, ox = 0, oy = 0;
+
+  function svgPt(evt) {
+    var p = svg.createSVGPoint();
+    var src = evt.touches ? evt.touches[0] : evt;
+    p.x = src.clientX; p.y = src.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  function onDown(el, evt) {
+    dragging = el;
+    var p = svgPt(evt);
+    ox = p.x - parseFloat(el.getAttribute('cx'));
+    oy = p.y - parseFloat(el.getAttribute('cy'));
+    el.style.cursor = 'grabbing';
+    evt.preventDefault();
+  }
+
+  startCirc.addEventListener('mousedown',  function(e){ onDown(startCirc, e); });
+  goalCirc.addEventListener('mousedown',   function(e){ onDown(goalCirc, e); });
+  startCirc.addEventListener('touchstart', function(e){ onDown(startCirc, e); }, {passive:false});
+  goalCirc.addEventListener('touchstart',  function(e){ onDown(goalCirc, e); }, {passive:false});
+
+  function onMove(evt) {
+    if (!dragging) return;
+    evt.preventDefault();
+    var p = svgPt(evt);
+    var x = p.x - ox, y = p.y - oy;
+    dragging.setAttribute('cx', x);
+    dragging.setAttribute('cy', y);
+    if (dragging === startCirc) {
+      startLabel.setAttribute('x', x);
+      startLabel.setAttribute('y', y + 22);
+    } else {
+      goalLabel.setAttribute('x', x);
+      goalLabel.setAttribute('y', y - 14);
+    }
+    updateArrow();
+  }
+
+  function onUp() {
+    if (dragging) dragging.style.cursor = 'grab';
+    dragging = null;
+  }
+
+  svg.addEventListener('mousemove',  onMove);
+  svg.addEventListener('touchmove',  onMove, {passive:false});
+  svg.addEventListener('mouseup',    onUp);
+  svg.addEventListener('touchend',   onUp);
+  svg.addEventListener('mouseleave', onUp);
+
+  function updateArrow() {
+    var x1 = parseFloat(startCirc.getAttribute('cx'));
+    var y1 = parseFloat(startCirc.getAttribute('cy'));
+    var x2 = parseFloat(goalCirc.getAttribute('cx'));
+    var y2 = parseFloat(goalCirc.getAttribute('cy'));
+    var dx = x2-x1, dy = y2-y1;
+    var len = Math.sqrt(dx*dx+dy*dy) || 1;
+    var r = 11;
+    var nx = dx/len*r, ny = dy/len*r;
+    arrow.setAttribute('x1', x1+nx); arrow.setAttribute('y1', y1+ny);
+    arrow.setAttribute('x2', x2-nx); arrow.setAttribute('y2', y2-ny);
+    grad.setAttribute('x1', x1+nx);  grad.setAttribute('y1', y1+ny);
+    grad.setAttribute('x2', x2-nx);  grad.setAttribute('y2', y2-ny);
+  }
+
+  window.resetPositions = function() {
+    startCirc.setAttribute('cx', 200);  startCirc.setAttribute('cy', 160);
+    startLabel.setAttribute('x', 200);  startLabel.setAttribute('y', 182);
+    goalCirc.setAttribute('cx', 430);   goalCirc.setAttribute('cy', 150);
+    goalLabel.setAttribute('x', 430);   goalLabel.setAttribute('y', 136);
+    arrow.setAttribute('x1', 211); arrow.setAttribute('y1', 160);
+    arrow.setAttribute('x2', 419); arrow.setAttribute('y2', 150);
+    grad.setAttribute('x1', 211);  grad.setAttribute('y1', 160);
+    grad.setAttribute('x2', 419);  grad.setAttribute('y2', 150);
+  };
+
+  [startCirc, goalCirc].forEach(function(el){ el.style.cursor = 'grab'; });
+})();
+</script>
+</body>
+</html>
